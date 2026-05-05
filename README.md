@@ -13,7 +13,7 @@ This repository contains the code used to study appearance robustness in end-to-
 - Evaluation scripts for original NAVSIM splits and appearance-shifted benchmark splits.
 - A lightweight dataset browser for inspecting paired NAVDream camera views.
 
-The repository does **not** include NAVSIM/nuPlan data, generated benchmark images, model checkpoints, or local experiment outputs. Those assets must be downloaded or generated separately.
+The repository does **not** include NAVSIM/nuPlan data, generated benchmark images, model checkpoints, or local experiment outputs. Those assets must be downloaded or generated separately following the official setup.
 
 ## Data and Model Assets
 
