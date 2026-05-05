@@ -1,0 +1,29 @@
+_target_: navsim.agents.diffusiondrive_dino.diffusiondrive_dino_agent.DiffusionDriveDinoAgent
+_convert_: 'all'
+
+trajectory_sampling:
+  _target_: nuplan.planning.simulation.trajectory.trajectory_sampling.TrajectorySampling
+  _convert_: 'all'
+  time_horizon: 4
+  interval_length: 0.5
+
+config:
+  _target_: navsim.agents.diffusiondrive_dino.diffusiondrive_dino_config.DiffusionDriveDinoConfig
+  _convert_: 'all'
+
+  # DINO
+  load_dino: false
+  freeze_dino: true
+  dino_load_method: torch_hub  # torch_hub or transformers
+  dino_model: dinov3_vith16plus
+  dino_repo_path: ${oc.env:DINO_REPO_PATH,models/dinov3}
+  dino_weights_path: ${oc.env:DINO_WEIGHTS_PATH,models/dinov3_vith16plus_pretrain_lvd1689m.pth}
+  dino_transformers_path: ${oc.env:DINO_TRANSFORMERS_PATH,models/dinov3-vitb16-pretrain-lvd1689m}
+  return_intermediate_layers: false
+  intermediate_layer_index: 9
+
+  # optimizer / scheduler
+  T_max: 20
+
+checkpoint_path: null
+lr: 1e-4

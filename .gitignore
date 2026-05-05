@@ -1,0 +1,98 @@
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pydevproject
+*.egg-info/
+
+.idea
+.idea/*
+
+lightning_logs/
+
+lightning_logs/*
+
+debug/
+debug/*
+
+# IDE
+.vscode/*
+
+# Pip
+*.egg-info
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+kaggle.json
+.kaggle/
+
+# Runtime and generated files
+*.log
+*.jsonl
+*.pkl
+*.pcd
+*.ckpt
+*.pth
+*.pt
+*.npy
+*.npz
+
+# Keep the small trajectory vocabulary assets that are part of the release.
+!traj_final/
+!traj_final/*.npy
+
+# exp
+exp
+exp/
+
+# data
+dataset
+dataset/
+data/
+checkpoints/
+models/
+metric_cache/
+navsim_logs/
+sensor_blobs/
+
+# lsf
+*.bsub
+
+# running scripts
+scripts_dev/*
+
+outputs/
+tutorial/outputs/
+
+# Dataset archives and upload staging outputs
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+release_artifacts/
+review_artifacts*/
+dataset_full/
+dataset_sample/
+
+# Generated media. Keep curated documentation assets under assets/.
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tiff
+*.ico
+*.webp
+*.svg
+*.eps
+*.pdf
+
+!assets/
+!assets/**

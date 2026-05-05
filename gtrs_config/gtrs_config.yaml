@@ -1,0 +1,7 @@
+output: ???
+cuda_id: 0
+is_train: false
+is_rl: false
+defaults:
+  - agent: gtrs_dense_vov
+  - _self_
