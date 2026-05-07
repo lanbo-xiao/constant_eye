@@ -1,20 +1,22 @@
 # Installation and Data Setup
 
-This repository contains code for The Constant Eye. It does not bundle NAVSIM/nuPlan data, generated NavDream appearance images, model checkpoints, or pretrained visual-backbone weights.
+This repository follows the NAVSIM environment and data layout. It does not
+bundle NAVSIM/nuPlan data, NAVDream images, model checkpoints, or pretrained
+visual-backbone weights.
 
 ## 1. Clone and Install
 
 ```bash
-git clone <YOUR_GITHUB_URL>/constant-eye.git
+git clone <REPOSITORY_URL> constant-eye
 cd constant-eye
 
 conda env create -f environment.yml
-conda activate constant-eye
-pip install --upgrade "diffusers[torch]"
+conda activate navsim
 pip install -e .
 ```
 
-The codebase expects Python 3.9 and a CUDA-capable PyTorch build for training and GPU evaluation.
+The codebase expects Python 3.9 and a CUDA-capable PyTorch build for training
+and GPU evaluation, matching the upstream NAVSIM setup.
 
 ## 2. Prepare NAVSIM / OpenScene Data
 
@@ -53,7 +55,6 @@ export CONSTANT_EYE_MODEL_ROOT="/path/to/model_assets"
 export CONSTANT_EYE_GTRS_CKPT="$CONSTANT_EYE_MODEL_ROOT/gtrs_dense_vov.ckpt"
 export CONSTANT_EYE_VOV_CKPT="$CONSTANT_EYE_MODEL_ROOT/dd3d_det_final.pth"
 
-export DINO_REPO_PATH="/path/to/dinov3"
 export DINO_WEIGHTS_PATH="/path/to/dinov3_vith16plus_pretrain_lvd1689m.pth"
 export DINO_TRANSFORMERS_PATH="/path/to/dinov3-vitb16-pretrain-lvd1689m"
 
@@ -64,26 +65,24 @@ export NERF_TRAJ_TEST_PATH="/path/to/traj_final/8192.npy"
 
 If a script does not use a particular planner family, the corresponding checkpoint variable can be omitted.
 
-## 4. Prepare NavDream Appearance Data
+## 4. Prepare NAVDream Appearance Data
 
 For appearance-robustness evaluation, download a NAVDream dataset package and
-point the benchmark split configs to its `benchmark/` directory.
+point the NAVDream split configs to its `benchmark/` directory.
 
 Available package:
 
 - Sample package: <https://kaggle.com/datasets/221beef1a336dde613013aac9029bf8b7aaa070c843f9b1473833f26f6c997eb>
-
-The full package follows the same layout and will be documented when the upload
-is available.
+- Full package: <https://kaggle.com/datasets/496785ebf93b76541c5f0db64f5cec0bd2007ed5678d3a54ae35d550d91e20b9>
 
 ```bash
 export NAVDREAM_BENCHMARK_ROOT="/path/to/navdream/benchmark"
-export NAVDREAM_BENCHMARK_REVERSE_ROOT="/path/to/navdream/benchmark_reverse"
 ```
 
-The benchmark configs under `navsim/planning/script/config/common/train_test_split/` use these variables by default.
+The NAVDream configs under `navsim/planning/script/config/common/train_test_split/`
+use this variable by default.
 
-For a lightweight visual check of the downloaded benchmark tree, open:
+For a lightweight visual check of the downloaded NAVDream tree, open:
 
 ```text
 tutorial/navdream_dataset_browser.ipynb
@@ -91,6 +90,9 @@ tutorial/navdream_dataset_browser.ipynb
 
 The notebook can browse one `log_name/token` at a time and display the `L0`,
 `F0`, and `R0` camera views without importing NAVSIM.
+
+Additional PCA, t-SNE, and attention-map helpers are listed in
+`tutorial/README.md`.
 
 ## 5. Smoke Test
 

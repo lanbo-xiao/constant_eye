@@ -22,7 +22,7 @@ config:
   _convert_: 'all'
   # vocab_path: ${oc.env:NAVSIM_DEVKIT_ROOT}/traj_final/16384.npy
   vocab_path: ${oc.env:NAVSIM_DEVKIT_ROOT}/traj_final/8192.npy
-  ckpt_path: ckpts_benchmark/gtrs_benchmark_test
+  ckpt_path: ckpts/gtrs_dense_vov
   vocab_size: 8192
   lidar_seq_len: 4
   sigma: 0.5

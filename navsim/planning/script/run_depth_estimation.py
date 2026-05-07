@@ -67,20 +67,20 @@ APPEARANCE_NAMES = [
 
 class DepthEstimationDataset(torch.utils.data.Dataset):
     """
-    Custom Dataset class for benchmark mode that handles (token, appearance) combinations.
+    Custom Dataset class for NAVDream (token, appearance) combinations.
     For each token, it generates data points for all appearances.
     Index calculation: idx = token_idx * num_appearances + appearance_idx
     """
     def __init__(
         self,
         scene_loader: SceneLoader,
-        benchmark_appearance_path: Path,
+        navdream_appearance_path: Path,
         appearance_names: List[str],
         is_cosmos: bool = False,
     ):
         super().__init__()
         self._scene_loader = scene_loader
-        self._benchmark_appearance_path = benchmark_appearance_path
+        self._navdream_appearance_path = navdream_appearance_path
         self._appearance_names = appearance_names
         self._is_cosmos = is_cosmos
         self._global_pose: Optional[Dict[str, np.ndarray]] = None
@@ -175,19 +175,19 @@ class DepthEstimationDataset(torch.utils.data.Dataset):
         if appearance == "original":
             cameras = scene.frames[frame_idx].cameras
         else:
-            # For other appearances, replace images with appearance images
+            # For other appearances, replace images with NAVDream appearance images
             # Construct paths to appearance images
             if self._is_cosmos:
                 # Cosmos benchmark layout is flat:
                 #   <root>/<token>_<VIEW>_<appearance>.jpg
-                appearance_base = self._benchmark_appearance_path
+                appearance_base = self._navdream_appearance_path
                 f0_path = appearance_base / f"{token}_F0_{appearance}.jpg"
                 r0_path = appearance_base / f"{token}_R0_{appearance}.jpg"
                 l0_path = appearance_base / f"{token}_L0_{appearance}.jpg"
             else:
-                # Default benchmark layout:
+                # Default NAVDream layout:
                 #   <root>/<log_name>/<token>/<VIEW>/<appearance>.jpg
-                appearance_base = self._benchmark_appearance_path / log_name / token
+                appearance_base = self._navdream_appearance_path / log_name / token
                 f0_path = appearance_base / "F0" / f"{appearance}.jpg"
                 r0_path = appearance_base / "R0" / f"{appearance}.jpg"
                 l0_path = appearance_base / "L0" / f"{appearance}.jpg"
@@ -345,9 +345,12 @@ def main(cfg: DictConfig) -> None:
     #TODO
     is_cosmos = True
 
+    navdream_appearance_path = cfg.train_test_split.get("navdream_appearance_path")
+    assert navdream_appearance_path is not None, "navdream_appearance_path must be provided for NAVDream depth estimation"
+
     dataset = DepthEstimationDataset(
         scene_loader=scene_loader_inference,
-        benchmark_appearance_path=Path(cfg.train_test_split.benchmark_appearance_path),
+        navdream_appearance_path=Path(navdream_appearance_path),
         appearance_names=APPEARANCE_NAMES,
         is_cosmos=is_cosmos,
     )

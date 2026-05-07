@@ -1,4 +1,4 @@
-name: constant-eye
+name: navsim
 channels:
   - conda-forge
 dependencies:

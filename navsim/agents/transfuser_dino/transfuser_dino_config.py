@@ -49,7 +49,7 @@ class TransfuserDinoConfig(TransfuserConfig):
     detect_boxes: bool = True
 
     # Checkpoint path
-    ckpt_path: str = "ckpts_benchmark/transfuser_dino"
+    ckpt_path: str = "ckpts/transfuser_dino"
     
     # Learning rate scheduler
     scheduler: str = "cosine"  # "default", "cycle", "cosine", "step"

@@ -46,7 +46,7 @@ You can reproduce your warmup results locally in the [NAVSIM](https://github.com
 
 1. **Download the dataset** — refer to the [dataset](install.md) for instructions.
 2. **Cache the data** — follow the script `scripts/evaluation/run_metric_caching.sh`, and set `TRAIN_TEST_SPLIT=warmup_two_stage`
-3. **Run the evaluation** — follow the script `scripts/evaluation/run_cv_pdm_score_evaluation.sh` with your own model.
+3. **Run the evaluation** — use `scripts/evaluation/run_navhard.sh` with your own model and set `TRAIN_TEST_SPLIT=warmup_two_stage`.
    * If you specified `metric_cache_path` during caching, make sure to use the same path during evaluation.
    * Set `TRAIN_TEST_SPLIT=warmup_two_stage` to ensure that the score matches the one returned by Hugging Face.
 
@@ -82,7 +82,9 @@ Of course. The competition space accepts Hugging Face private models. in fact, w
 
 First, make sure your submission is in the correct format as in submission preparation and you set the correct Hugging Face **model** link (in the format of Username/model) in New Submission. Please make sure that the name of the pickle file you uploaded is `submission.pkl`.
 
-If you confirm that the submission format is correct, please contact [Wei Cao](mailto:dave.caowei@gmail.com) via email. Include the **Submission ID** of the corresponding submission (which can be found in the **My Submissions** tab).
+If you confirm that the submission format is correct, follow the official
+leaderboard contact instructions and include the **Submission ID** of the
+corresponding submission, which can be found in the **My Submissions** tab.
 
 ```
 Email Subject: [CVPR E2E] Failed submission - {Submission ID}

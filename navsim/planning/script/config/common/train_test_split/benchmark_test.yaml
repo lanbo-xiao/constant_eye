@@ -1,4 +1,0 @@
-defaults:
-- scene_filter: benchmark_scenes_test
-data_split: test
-benchmark_appearance_path: ${oc.env:NAVDREAM_BENCHMARK_ROOT,data/navdream/benchmark}

@@ -74,12 +74,14 @@ The new NAVSIM v2 evaluation uses a two-stage aggregation process to approximate
 # Run an evaluation
 To evaluate the PDM score for an agent you can run:
 ```bash
-cd $NAVSIM_DEVKIT_ROOT/scripts/evaluation/
-./run_cv_pdm_score_evaluation.sh
+AGENT=constant_velocity_agent \
+bash scripts/evaluation/run_navtest.sh
 ```
 
-By default, this will generate an evaluation csv for a simple constant velocity [planning baseline](https://github.com/autonomousvision/navsim/blob/main/docs/agents.md#output). You can modify the script to evaluate your own planning agent.
+This will generate an evaluation CSV for a simple constant velocity
+[planning baseline](https://github.com/autonomousvision/navsim/blob/main/docs/agents.md#output).
+You can modify the command to evaluate your own planning agent.
 
 For instance, you can add a new config for your agent under `$NAVSIM_DEVKIT_ROOT/navsim/navsim/planning/script/config/common/agent/my_new_agent.yaml`.
-Then, running your own agent is as simple as adding an override `agent=my_new_agent` to the script.
-You can find an example in `run_human_agent_pdm_score_evaluation.sh`
+Then, running your own agent is as simple as setting `AGENT=my_new_agent` when
+calling `scripts/evaluation/run_navtest.sh` or `scripts/evaluation/run_navhard.sh`.

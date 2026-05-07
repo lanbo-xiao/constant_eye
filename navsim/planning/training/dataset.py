@@ -50,7 +50,7 @@ class CacheOnlyDataset(torch.utils.data.Dataset):
         feature_builders: List[AbstractFeatureBuilder],
         target_builders: List[AbstractTargetBuilder],
         log_names: Optional[List[str]] = None,
-        train_appearance_names: List[str] = None,
+        train_appearance_names: Optional[List[str]] = None,
     ):
         """
         Initializes the dataset module.
@@ -58,6 +58,7 @@ class CacheOnlyDataset(torch.utils.data.Dataset):
         :param feature_builders: list of feature builders
         :param target_builders: list of target builders
         :param log_names: optional list of log folder to consider, defaults to None
+        :param train_appearance_names: optional NAVDream appearance suffixes to keep in cache-only mode
         """
         super().__init__()
         assert Path(cache_path).is_dir(), f"Cache path {cache_path} does not exist!"
@@ -120,10 +121,8 @@ class CacheOnlyDataset(torch.utils.data.Dataset):
                 found_caches: List[bool] = []
                 if train_appearance_names is not None:
                     token_name = token_path.name
-                    if "_" in token_name:
-                        appearance_name = token_name.split("_", 1)[1]
-                        if appearance_name not in train_appearance_names:
-                            continue
+                    if not any(token_name.endswith(f"_{appearance}") for appearance in train_appearance_names):
+                        continue
                 for builder in feature_builders + target_builders:
                     #data_dict_path = token_path / (builder.get_unique_name() + ".gz")
                     data_dict_path = token_path / (builder.get_unique_name() + ".pt")
@@ -337,24 +336,24 @@ class Dataset(torch.utils.data.Dataset):
         return (features, targets, token)
 
 
-class BenchmarkDataset(torch.utils.data.Dataset):
+class NAVDreamDataset(torch.utils.data.Dataset):
     """
-    Custom Dataset class for benchmark mode that handles (token, appearance) combinations.
+    Dataset wrapper for NAVDream (token, appearance) combinations.
     For each token, it generates data points for all appearances.
     Index calculation: idx = token_idx * num_appearances + appearance_idx
     """
     def __init__(
         self,
         scene_loader: SceneLoader,
-        benchmark_appearance_path: Path,
-        appearance_names: List[str],
         feature_builders: List[AbstractFeatureBuilder],
+        appearance_names: List[str],
+        navdream_appearance_path: Path,
         target_builders: Optional[List[AbstractTargetBuilder]] = None,
         cache_path: Optional[str] = None,
     ):
         super().__init__()
         self._scene_loader = scene_loader
-        self._benchmark_appearance_path = benchmark_appearance_path
+        self._navdream_appearance_path = navdream_appearance_path
         self._appearance_names = appearance_names
         self._feature_builders = feature_builders
         self._target_builders = target_builders if target_builders is not None else []
@@ -390,9 +389,9 @@ class BenchmarkDataset(torch.utils.data.Dataset):
             # Use original scene without image replacement
             agent_input = scene.get_agent_input()
         else:
-            # For other appearances, replace images with appearance images
+            # For other appearances, replace images with NAVDream appearance images
             # Construct paths to appearance images
-            appearance_base = self._benchmark_appearance_path / log_name / token
+            appearance_base = self._navdream_appearance_path / log_name / token
             f0_path = appearance_base / "F0" / f"{appearance}.jpg"
             r0_path = appearance_base / "R0" / f"{appearance}.jpg"
             l0_path = appearance_base / "L0" / f"{appearance}.jpg"

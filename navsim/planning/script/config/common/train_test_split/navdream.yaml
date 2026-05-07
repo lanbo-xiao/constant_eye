@@ -1,0 +1,6 @@
+defaults:
+  - scene_filter: navdream
+
+data_split: test
+
+navdream_appearance_path: ${oc.env:NAVDREAM_BENCHMARK_ROOT,data/navdream/benchmark}

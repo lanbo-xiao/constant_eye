@@ -2,7 +2,7 @@
 
 # Shared defaults for public scripts. Users can override every path before
 # invoking a script, for example:
-#   NAVSIM_EXP_ROOT=/path/to/exp bash scripts/evaluation/run_gtrs_navtest.sh
+#   NAVSIM_EXP_ROOT=/path/to/exp bash scripts/evaluation/run_navtest.sh
 
 SCRIPT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export NAVSIM_DEVKIT_ROOT="${NAVSIM_DEVKIT_ROOT:-$(cd "${SCRIPT_ROOT}/.." && pwd)}"
@@ -27,4 +27,3 @@ export RESNET34_TIMM_WEIGHTS_PATH="${RESNET34_TIMM_WEIGHTS_PATH:-models/resnet34
 export NERF_TRAJ_TEST_PATH="${NERF_TRAJ_TEST_PATH:-traj_final/8192.npy}"
 
 export NAVDREAM_BENCHMARK_ROOT="${NAVDREAM_BENCHMARK_ROOT:-data/navdream/benchmark}"
-export NAVDREAM_BENCHMARK_REVERSE_ROOT="${NAVDREAM_BENCHMARK_REVERSE_ROOT:-data/navdream/benchmark_reverse}"

@@ -104,7 +104,7 @@ class TransfuserAgent(AbstractAgent):
         """Inherited, see superclass."""    
         from pytorch_lightning.callbacks import ModelCheckpoint, EarlyStopping
         import os
-        ckpt_path = "ckpts_benchmark/ltf_benchmark_test"
+        ckpt_path = "ckpts/transfuser"
         
         checkpoint_callback = ModelCheckpoint(
             save_top_k=18,

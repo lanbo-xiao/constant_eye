@@ -17,11 +17,14 @@ NAVSIM v2 introduces support for **reactive traffic agents**, allowing surroundi
 
 ### Selecting a Traffic Agents Policy
 
-For single-stage simulation, you can specify the traffic agent policy by providing an override when running the evaluation script `navsim/planning/script/run_pdm_score_one_stage.py`.
+For single-stage simulation, you can specify the traffic agent policy by providing an override when running `scripts/evaluation/run_navtest.sh`.
 
-An example can be found in the commented section of the script `run_cv_pdm_score_evaluation.sh`. For instance:
+For instance:
 
-`traffic_agents=non_reactive` or `traffic_agents=reactive`
+```bash
+EXTRA_ARGS="traffic_agents=non_reactive" bash scripts/evaluation/run_navtest.sh
+EXTRA_ARGS="traffic_agents=reactive" bash scripts/evaluation/run_navtest.sh
+```
 
 This makes it easy to switch between different traffic agent policies depending on your evaluation requirements.
 

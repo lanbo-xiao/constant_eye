@@ -1,6 +1,0 @@
-defaults:
-  - scene_filter: benchmark_scenes_reverse
-
-data_split: test
-
-benchmark_appearance_path: ${oc.env:NAVDREAM_BENCHMARK_REVERSE_ROOT,data/navdream/benchmark_reverse}
