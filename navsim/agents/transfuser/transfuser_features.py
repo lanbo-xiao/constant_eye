@@ -37,8 +37,7 @@ class TransfuserFeatureBuilder(AbstractFeatureBuilder):
 
     def get_unique_name(self) -> str:
         """Inherited, see superclass."""
-        # return "transfuser_feature"
-        return "dino_feature"
+        return "transfuser_feature"
 
     def compute_features(self, agent_input: AgentInput) -> Dict[str, torch.Tensor]:
         """Inherited, see superclass."""
@@ -145,8 +144,7 @@ class TransfuserTargetBuilder(AbstractTargetBuilder):
 
     def get_unique_name(self) -> str:
         """Inherited, see superclass."""
-        # return "transfuser_target"
-        return "dino_target"
+        return "transfuser_target"
 
     def compute_targets(self, scene: Scene) -> Dict[str, torch.Tensor]:
         """Inherited, see superclass."""

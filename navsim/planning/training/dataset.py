@@ -41,6 +41,28 @@ def dump_feature_target_to_pt(path: Path, data_dict: Dict[str, torch.Tensor]) ->
     torch.save(data_dict, path)
 
 
+def resolve_cached_tensor_path(token_path: Path, unique_name: str) -> Optional[Path]:
+    """Return a cached tensor path, supporting both released .pt and NAVSIM .gz caches."""
+    pt_path = token_path / f"{unique_name}.pt"
+    if pt_path.is_file():
+        return pt_path
+
+    gz_path = token_path / f"{unique_name}.gz"
+    if gz_path.is_file():
+        return gz_path
+
+    return None
+
+
+def load_cached_tensor_dict(path: Path) -> Dict[str, torch.Tensor]:
+    """Load a cached feature/target dictionary from either .pt or .gz."""
+    if path.suffix == ".pt":
+        return load_feature_target_from_pt(path)
+    if path.suffix == ".gz":
+        return load_feature_target_from_pickle(path)
+    raise ValueError(f"Unsupported cache file extension: {path}")
+
+
 class CacheOnlyDataset(torch.utils.data.Dataset):
     """Dataset wrapper for feature/target datasets from cache only."""
 
@@ -124,9 +146,8 @@ class CacheOnlyDataset(torch.utils.data.Dataset):
                     if not any(token_name.endswith(f"_{appearance}") for appearance in train_appearance_names):
                         continue
                 for builder in feature_builders + target_builders:
-                    #data_dict_path = token_path / (builder.get_unique_name() + ".gz")
-                    data_dict_path = token_path / (builder.get_unique_name() + ".pt")
-                    found_caches.append(data_dict_path.is_file())
+                    data_dict_path = resolve_cached_tensor_path(token_path, builder.get_unique_name())
+                    found_caches.append(data_dict_path is not None)
                 if all(found_caches):
                     valid_cache_paths[token_path.name] = token_path
 
@@ -143,18 +164,18 @@ class CacheOnlyDataset(torch.utils.data.Dataset):
 
         features: Dict[str, torch.Tensor] = {}
         for builder in self._feature_builders:
-            # data_dict_path = token_path / (builder.get_unique_name() + ".gz")
-            # data_dict = load_feature_target_from_pickle(data_dict_path)
-            data_dict_path = token_path / (builder.get_unique_name() + ".pt")
-            data_dict = load_feature_target_from_pt(data_dict_path) 
+            data_dict_path = resolve_cached_tensor_path(token_path, builder.get_unique_name())
+            if data_dict_path is None:
+                raise FileNotFoundError(f"Missing cached feature for {builder.get_unique_name()} under {token_path}")
+            data_dict = load_cached_tensor_dict(data_dict_path)
             features.update(data_dict)
 
         targets: Dict[str, torch.Tensor] = {}
         for builder in self._target_builders:
-            # data_dict_path = token_path / (builder.get_unique_name() + ".gz")
-            # data_dict = load_feature_target_from_pickle(data_dict_path)
-            data_dict_path = token_path / (builder.get_unique_name() + ".pt")
-            data_dict = load_feature_target_from_pt(data_dict_path)
+            data_dict_path = resolve_cached_tensor_path(token_path, builder.get_unique_name())
+            if data_dict_path is None:
+                raise FileNotFoundError(f"Missing cached target for {builder.get_unique_name()} under {token_path}")
+            data_dict = load_cached_tensor_dict(data_dict_path)
             targets.update(data_dict)
 
         return (features, targets, token)

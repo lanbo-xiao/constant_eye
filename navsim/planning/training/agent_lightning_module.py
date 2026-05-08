@@ -15,7 +15,6 @@
 
 import os
 import pickle
-import traceback
 from typing import Dict, Tuple
 
 import numpy as np
@@ -54,11 +53,11 @@ class AgentLightningModule(pl.LightningModule):
         self.combined = combined
         self.agent = agent
         self.v_params = get_pacifica_parameters()
-        try:
-            self.dp_preds_2hz = pickle.load(open(os.getenv('DP_PREDS'), 'rb'))
-        except Exception:
-            traceback.print_exc()
-            self.dp_preds_2hz = dict()
+        self.dp_preds_2hz = dict()
+        dp_preds_path = os.getenv("DP_PREDS")
+        if dp_preds_path:
+            with open(dp_preds_path, "rb") as f:
+                self.dp_preds_2hz = pickle.load(f)
 
     def _step(self, batch: Tuple[Dict[str, Tensor], Dict[str, Tensor]], logging_prefix: str) -> Tensor:
         """
@@ -123,10 +122,7 @@ class AgentLightningModule(pl.LightningModule):
         features, targets, tokens = batch
         self.agent.eval()
         with torch.no_grad():
-            if isinstance(self.agent, RAPAgent):
-                predictions = self.agent.forward(features, None, return_score=False)
-            else:
-                predictions = self.agent.forward(features)
+            predictions = self.agent.forward(features)
             trajectory_tensor = predictions["trajectory"]
             
         result = {}
@@ -136,8 +132,6 @@ class AgentLightningModule(pl.LightningModule):
                 interval_length = 0.1
             else:
                 interval_length = 0.5
-            if isinstance(self.agent, RAPAgent):
-                trajectory_poses = trajectory_poses[:8]
 
             time_horizon = int(trajectory_poses.shape[0] * interval_length)
 
