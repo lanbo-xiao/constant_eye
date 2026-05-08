@@ -4,7 +4,7 @@
 # Modified from mmdetection (https://github.com/open-mmlab/mmdetection)
 # Copyright (c) OpenMMLab. All rights reserved.
 # ------------------------------------------------------------------------
-#  Modified by Shihao Wang
+#  Adapted for this repository.
 # ------------------------------------------------------------------------
 import math
 

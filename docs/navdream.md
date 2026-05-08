@@ -3,10 +3,19 @@
 NAVDream is the paired appearance benchmark used by this repository. It is
 stored outside git and plugged into the NAVSIM evaluation stack at runtime.
 
-## Downloads
+## Download
 
-- Sample package: <https://kaggle.com/datasets/221beef1a336dde613013aac9029bf8b7aaa070c843f9b1473833f26f6c997eb>
-- Full package: <https://kaggle.com/datasets/496785ebf93b76541c5f0db64f5cec0bd2007ed5678d3a54ae35d550d91e20b9>
+NAVDream is hosted on Kaggle:
+
+```text
+https://www.kaggle.com/datasets/navdreambenchmark/navdream-benchmark
+```
+
+The corresponding KaggleHub handle is:
+
+```text
+navdreambenchmark/navdream-benchmark
+```
 
 ## Layout
 
@@ -48,6 +57,16 @@ Set the root to the package's `benchmark/` directory:
 ```bash
 export NAVDREAM_BENCHMARK_ROOT="/path/to/navdream/benchmark"
 ```
+
+The helper below downloads a NAVDream package with KaggleHub:
+
+```bash
+python download/download_navdream_kaggle.py --output-dir data/navdream
+export NAVDREAM_BENCHMARK_ROOT="data/navdream/benchmark"
+```
+
+If KaggleHub returns a zip archive, the helper extracts it by default and prints
+the detected `NAVDREAM_BENCHMARK_ROOT`.
 
 The public train/test split aliases are under:
 

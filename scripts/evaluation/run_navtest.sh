@@ -14,7 +14,6 @@ BATCH_SIZE="${BATCH_SIZE:-32}"
 NUM_WORKERS="${NUM_WORKERS:-3}"
 PREFETCH_FACTOR="${PREFETCH_FACTOR:-2}"
 RUN_SCRIPT="${RUN_SCRIPT:-${NAVSIM_DEVKIT_ROOT}/navsim/planning/script/run_pdm_score_one_stage_gpu.py}"
-POSTPROCESS="${POSTPROCESS:-true}"
 EXTRA_ARGS="${EXTRA_ARGS:-}"
 
 mkdir -p "${OUTPUT_DIR}"
@@ -46,16 +45,3 @@ if [[ -n "${EXTRA_ARGS}" ]]; then
 fi
 
 python "${RUN_SCRIPT}" "${args[@]}"
-
-if [[ "${POSTPROCESS}" == "true" ]]; then
-  latest_csv="$(
-    find "${OUTPUT_DIR}" -maxdepth 1 -name "*.csv" -printf "%T@ %p\n" 2>/dev/null \
-      | sort -nr \
-      | awk 'NR == 1 {print $2}'
-  )"
-  if [[ -n "${latest_csv}" ]]; then
-    python "${NAVSIM_DEVKIT_ROOT}/navsim/planning/script/get_pdms_from_csv.py" --csv_file "${latest_csv}"
-  else
-    echo "No CSV files found in ${OUTPUT_DIR}"
-  fi
-fi

@@ -72,12 +72,21 @@ point the NAVDream split configs to its `benchmark/` directory.
 
 Available package:
 
-- Sample package: <https://kaggle.com/datasets/221beef1a336dde613013aac9029bf8b7aaa070c843f9b1473833f26f6c997eb>
-- Full package: <https://kaggle.com/datasets/496785ebf93b76541c5f0db64f5cec0bd2007ed5678d3a54ae35d550d91e20b9>
+- <https://www.kaggle.com/datasets/navdreambenchmark/navdream-benchmark>
+
+The easiest download path is the KaggleHub helper:
+
+```bash
+pip install kagglehub
+python download/download_navdream_kaggle.py --output-dir data/navdream
+```
 
 ```bash
 export NAVDREAM_BENCHMARK_ROOT="/path/to/navdream/benchmark"
 ```
+
+The helper extracts a single downloaded zip archive automatically and prints the
+detected benchmark directory.
 
 The NAVDream configs under `navsim/planning/script/config/common/train_test_split/`
 use this variable by default.

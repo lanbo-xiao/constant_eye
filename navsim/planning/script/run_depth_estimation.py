@@ -26,30 +26,6 @@ logger = logging.getLogger(__name__)
 CONFIG_PATH = "config/pdm_scoring"
 CONFIG_NAME = "default_run_pdm_score_gpu"
 
-# APPEARANCE_NAMES = [
-#     "original",
-#     "noise",
-#     "yellow",
-#     # "translation",
-#     "rotation_1",
-#     "rotation_2",
-#     "rotation_3",
-#     "rotation_4",
-#     "rotation_5",
-#     "translation_0p01",
-#     "translation_0p02",
-#     "translation_0p03",
-#     "translation_0p04",
-#     "translation_0p05",
-#     "tint_blue",
-#     "tint_red",
-#     "tint_green",
-#     "tint_cyan",
-#     "tint_magenta",
-#     "tint_orange",
-#     "tint_purple",
-#     "tint_teal",
-# ]
 
 APPEARANCE_NAMES = [
     "original",

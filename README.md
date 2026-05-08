@@ -9,7 +9,7 @@ needed for our appearance-robustness study:
 - DINO-enabled planner variants for TransFuser, DiffusionDrive, and GTRS-style scoring.
 - Training and evaluation entry points for NAVSIM and NAVDream splits.
 
-![NAVDream overview](assets/navdream_overview.svg)
+![The Constant Eye teaser](assets/teaser.jpg)
 
 ## Quick Start
 
@@ -36,10 +36,8 @@ these variables be overridden by the shell.
 
 ## NAVDream Dataset
 
-NAVDream images are distributed separately from code.
-
-- Sample package: <https://kaggle.com/datasets/221beef1a336dde613013aac9029bf8b7aaa070c843f9b1473833f26f6c997eb>
-- Full package: <https://kaggle.com/datasets/496785ebf93b76541c5f0db64f5cec0bd2007ed5678d3a54ae35d550d91e20b9>
+NAVDream images are distributed separately from code:
+<https://www.kaggle.com/datasets/navdreambenchmark/navdream-benchmark>
 
 After download, point `NAVDREAM_BENCHMARK_ROOT` to the package's `benchmark/`
 directory:
@@ -47,6 +45,16 @@ directory:
 ```bash
 export NAVDREAM_BENCHMARK_ROOT="/path/to/navdream/benchmark"
 ```
+
+You can also use the KaggleHub helper:
+
+```bash
+python download/download_navdream_kaggle.py --output-dir data/navdream
+export NAVDREAM_BENCHMARK_ROOT="data/navdream/benchmark"
+```
+
+The helper copies the KaggleHub download locally and extracts a single zip
+archive automatically when the package is distributed as an archive.
 
 See `docs/navdream.md` for the dataset layout and
 `tutorial/navdream_dataset_browser.ipynb` for a lightweight visual browser.
