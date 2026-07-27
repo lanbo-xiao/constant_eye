@@ -8,14 +8,11 @@ stored outside git and plugged into the NAVSIM evaluation stack at runtime.
 NAVDream is hosted on Kaggle:
 
 ```text
-https://www.kaggle.com/datasets/navdreambenchmark/navdream-benchmark
+https://www.kaggle.com/datasets/496785ebf93b76541c5f0db64f5cec0bd2007ed5678d3a54ae35d550d91e20b9
 ```
 
-The corresponding KaggleHub handle is:
-
-```text
-navdreambenchmark/navdream-benchmark
-```
+Open the link while signed in to Kaggle, download the package, and extract it
+locally. The link is not an `owner/dataset` KaggleHub handle.
 
 ## Layout
 
@@ -58,15 +55,11 @@ Set the root to the package's `benchmark/` directory:
 export NAVDREAM_BENCHMARK_ROOT="/path/to/navdream/benchmark"
 ```
 
-The helper below downloads a NAVDream package with KaggleHub:
+For example, extract the downloaded package under `data/navdream`, then set:
 
 ```bash
-python download/download_navdream_kaggle.py --output-dir data/navdream
 export NAVDREAM_BENCHMARK_ROOT="data/navdream/benchmark"
 ```
-
-If KaggleHub returns a zip archive, the helper extracts it by default and prints
-the detected `NAVDREAM_BENCHMARK_ROOT`.
 
 The public train/test split aliases are under:
 

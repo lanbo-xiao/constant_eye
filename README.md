@@ -37,7 +37,7 @@ these variables be overridden by the shell.
 ## NAVDream Dataset
 
 NAVDream images are distributed separately from code:
-<https://www.kaggle.com/datasets/navdreambenchmark/navdream-benchmark>
+<https://www.kaggle.com/datasets/496785ebf93b76541c5f0db64f5cec0bd2007ed5678d3a54ae35d550d91e20b9>
 
 After download, point `NAVDREAM_BENCHMARK_ROOT` to the package's `benchmark/`
 directory:
@@ -45,16 +45,6 @@ directory:
 ```bash
 export NAVDREAM_BENCHMARK_ROOT="/path/to/navdream/benchmark"
 ```
-
-You can also use the KaggleHub helper:
-
-```bash
-python download/download_navdream_kaggle.py --output-dir data/navdream
-export NAVDREAM_BENCHMARK_ROOT="data/navdream/benchmark"
-```
-
-The helper copies the KaggleHub download locally and extracts a single zip
-archive automatically when the package is distributed as an archive.
 
 See `docs/navdream.md` for the dataset layout and
 `tutorial/navdream_dataset_browser.ipynb` for a lightweight visual browser.

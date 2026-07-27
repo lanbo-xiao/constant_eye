@@ -7,16 +7,21 @@ import shutil
 import zipfile
 from pathlib import Path
 
-FULL_DATASET_HANDLE = "navdreambenchmark/navdream-benchmark"
-FULL_DATASET_URL = f"https://www.kaggle.com/datasets/{FULL_DATASET_HANDLE}"
+DATASET_PAGE_URL = (
+    "https://www.kaggle.com/datasets/"
+    "496785ebf93b76541c5f0db64f5cec0bd2007ed5678d3a54ae35d550d91e20b9"
+)
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Download NAVDream with KaggleHub.")
     parser.add_argument(
         "--dataset",
-        default=FULL_DATASET_HANDLE,
-        help="KaggleHub dataset handle in owner/dataset format.",
+        required=True,
+        help=(
+            "KaggleHub dataset handle in owner/dataset format. The NAVDream "
+            "browser link is not a KaggleHub handle."
+        ),
     )
     parser.add_argument(
         "--output-dir",
@@ -29,7 +34,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Copy downloaded files without extracting zip archives.",
     )
-    parser.add_argument("--force", action="store_true", help="Force KaggleHub to re-download the package.")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Force KaggleHub to re-download the package.",
+    )
     return parser.parse_args()
 
 
@@ -74,7 +83,9 @@ def main() -> None:
     try:
         import kagglehub
     except ImportError as exc:
-        raise SystemExit("kagglehub is required. Install it with: pip install kagglehub") from exc
+        raise SystemExit(
+            "kagglehub is required. Install it with: pip install kagglehub"
+        ) from exc
 
     download_path = Path(kagglehub.dataset_download(dataset, force_download=args.force))
     output_dir = copy_download(download_path, args.output_dir)
@@ -87,7 +98,9 @@ def main() -> None:
     if benchmark_dir is not None:
         print(f"Set NAVDREAM_BENCHMARK_ROOT={benchmark_dir}")
     else:
-        print(f"Warning: benchmark/ was not found. Check the Kaggle dataset layout: {FULL_DATASET_URL}")
+        print(
+            f"Warning: benchmark/ was not found. Check the Kaggle dataset layout: {DATASET_PAGE_URL}"
+        )
 
 
 if __name__ == "__main__":
